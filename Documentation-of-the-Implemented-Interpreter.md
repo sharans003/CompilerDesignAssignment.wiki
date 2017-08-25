@@ -36,8 +36,11 @@ The following is part of the algorithm that is implemented:
 
 If there is a error in syntax or parsing any of the inputs, the system would throw an error. 
 
+
 Logic for Evaluating:
+`STEP A : When Tokens are still being read in`
 ```
+
 Go one token at a time.
 switch(token):
 case "INTEGER" : push on operand stack
@@ -59,4 +62,12 @@ CASE "OPERATOR":
      push result to operand stack
    }
 push current Token onto operator stack 
+```
+`STEP B : When Tokens are completely read`
+```
+While the operator stack is not empty,
+1. Pop the first operator from the operator stack.
+2. Pop the operand stack and get the two operands.
+3. Apply the operator to the operands.
+4. Push the result onto the value stack.
 ```
